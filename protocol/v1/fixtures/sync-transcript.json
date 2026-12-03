@@ -1,0 +1,161 @@
+{
+  "cameraId": "00000000-0000-4000-8000-000000000001",
+  "steps": [
+    {
+      "type": "snapshot.begin",
+      "payload": {
+        "snapshotId": "00000000-0000-4000-8000-000000000005",
+        "totalPages": 1,
+        "streamId": "00000000-0000-4000-8000-000000000004"
+      },
+      "expectedTally": "unknown"
+    },
+    {
+      "type": "snapshot.page",
+      "payload": {
+        "snapshotId": "00000000-0000-4000-8000-000000000005",
+        "totalPages": 1,
+        "streamId": "00000000-0000-4000-8000-000000000004",
+        "index": 0,
+        "records": [
+          {
+            "kind": "cameraState",
+            "id": "00000000-0000-4000-8000-000000000001",
+            "switcherId": "00000000-0000-4000-8000-000000000002",
+            "inputId": "1",
+            "state": "program",
+            "reason": "freshSource"
+          }
+        ]
+      },
+      "expectedTally": "unknown"
+    },
+    {
+      "type": "snapshot.end",
+      "payload": {
+        "snapshotId": "00000000-0000-4000-8000-000000000005",
+        "totalPages": 1,
+        "streamId": "00000000-0000-4000-8000-000000000004"
+      },
+      "expectedTally": "program"
+    },
+    {
+      "type": "state.delta",
+      "payload": {
+        "prevSeq": 0,
+        "seq": 1,
+        "streamId": "00000000-0000-4000-8000-000000000004",
+        "upserts": [
+          {
+            "kind": "cameraState",
+            "id": "00000000-0000-4000-8000-000000000001",
+            "switcherId": "00000000-0000-4000-8000-000000000002",
+            "inputId": "1",
+            "state": "preview",
+            "reason": "freshSource"
+          }
+        ],
+        "deletes": []
+      },
+      "expectedTally": "preview"
+    },
+    {
+      "type": "state.delta",
+      "payload": {
+        "prevSeq": 0,
+        "seq": 1,
+        "streamId": "00000000-0000-4000-8000-000000000004",
+        "upserts": [
+          {
+            "kind": "cameraState",
+            "id": "00000000-0000-4000-8000-000000000001",
+            "switcherId": "00000000-0000-4000-8000-000000000002",
+            "inputId": "1",
+            "state": "preview",
+            "reason": "freshSource"
+          }
+        ],
+        "deletes": []
+      },
+      "expectedTally": "preview"
+    },
+    {
+      "type": "state.delta",
+      "payload": {
+        "prevSeq": 2,
+        "seq": 3,
+        "streamId": "00000000-0000-4000-8000-000000000004",
+        "upserts": [
+          {
+            "kind": "cameraState",
+            "id": "00000000-0000-4000-8000-000000000001",
+            "switcherId": "00000000-0000-4000-8000-000000000002",
+            "inputId": "1",
+            "state": "preview",
+            "reason": "freshSource"
+          }
+        ],
+        "deletes": []
+      },
+      "expectedTally": "unknown",
+      "expectedError": "resync"
+    },
+    {
+      "type": "snapshot.begin",
+      "payload": {
+        "snapshotId": "00000000-0000-4000-8000-000000000003",
+        "totalPages": 1,
+        "streamId": "00000000-0000-4000-8000-000000000003"
+      },
+      "expectedTally": "unknown"
+    },
+    {
+      "type": "snapshot.end",
+      "payload": {
+        "snapshotId": "00000000-0000-4000-8000-000000000003",
+        "totalPages": 1,
+        "streamId": "00000000-0000-4000-8000-000000000003"
+      },
+      "expectedTally": "unknown",
+      "expectedError": "resync"
+    },
+    {
+      "type": "snapshot.begin",
+      "payload": {
+        "snapshotId": "00000000-0000-4000-8000-000000000005",
+        "totalPages": 1,
+        "streamId": "00000000-0000-4000-8000-000000000004"
+      },
+      "expectedTally": "unknown"
+    },
+    {
+      "type": "snapshot.page",
+      "payload": {
+        "snapshotId": "00000000-0000-4000-8000-000000000005",
+        "totalPages": 1,
+        "streamId": "00000000-0000-4000-8000-000000000004",
+        "index": 0,
+        "records": [
+          {
+            "kind": "cameraState",
+            "id": "00000000-0000-4000-8000-000000000001",
+            "switcherId": "00000000-0000-4000-8000-000000000002",
+            "inputId": "1",
+            "state": "program",
+            "reason": "freshSource"
+          }
+        ]
+      },
+      "expectedTally": "unknown"
+    },
+    {
+      "type": "snapshot.end",
+      "payload": {
+        "snapshotId": "00000000-0000-4000-8000-000000000005",
+        "totalPages": 1,
+        "streamId": "00000000-0000-4000-8000-000000000004"
+      },
+      "expectedTally": "program"
+    }
+  ]
+}

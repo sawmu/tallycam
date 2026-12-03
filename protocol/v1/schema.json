@@ -1,0 +1,1772 @@
+{
+  "type": "object",
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "type": {
+      "enum": [
+        "pair.claim",
+        "pair.accepted",
+        "auth.open",
+        "auth.ok",
+        "heartbeat.ping",
+        "heartbeat.pong",
+        "sync.request",
+        "snapshot.begin",
+        "snapshot.page",
+        "snapshot.end",
+        "state.delta",
+        "resource.write",
+        "talk.send",
+        "talk.reply",
+        "talk.offer",
+        "talk.receipt",
+        "command.result",
+        "error",
+        "pair.invite",
+        "pair.invitation",
+        "device.rename"
+      ]
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "sessionId": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "epochId": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "senderId": {
+      "$ref": "#/$defs/id"
+    },
+    "ts": {
+      "$ref": "#/$defs/time"
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "v",
+    "type",
+    "id",
+    "sessionId",
+    "epochId",
+    "senderId",
+    "ts",
+    "payload"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "counter": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "time": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+      "format": "date-time"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "body": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048,
+      "x-maxUTF8Bytes": 2048
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "switcherId": {
+          "$ref": "#/$defs/id"
+        },
+        "inputId": {
+          "$ref": "#/$defs/label"
+        }
+      },
+      "required": [
+        "switcherId",
+        "inputId"
+      ],
+      "additionalProperties": false
+    },
+    "cameraFields": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/label"
+        },
+        "source": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/source"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "groupFields": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/label"
+        },
+        "cameraIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "name",
+        "cameraIds"
+      ],
+      "additionalProperties": false
+    },
+    "assignmentFields": {
+      "type": "object",
+      "properties": {
+        "cameraId": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "cameraId"
+      ],
+      "additionalProperties": false
+    },
+    "presetFields": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/label"
+        },
+        "text": {
+          "$ref": "#/$defs/body"
+        }
+      },
+      "required": [
+        "name",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "switcherFields": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/label"
+        },
+        "profile": {
+          "$ref": "#/$defs/label"
+        }
+      },
+      "required": [
+        "name",
+        "profile"
+      ],
+      "additionalProperties": false
+    },
+    "record": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "camera"
+            },
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "version": {
+              "$ref": "#/$defs/counter"
+            },
+            "fields": {
+              "$ref": "#/$defs/cameraFields"
+            }
+          },
+          "required": [
+            "kind",
+            "id",
+            "version",
+            "fields"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "group"
+            },
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "version": {
+              "$ref": "#/$defs/counter"
+            },
+            "fields": {
+              "$ref": "#/$defs/groupFields"
+            }
+          },
+          "required": [
+            "kind",
+            "id",
+            "version",
+            "fields"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "assignment"
+            },
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "version": {
+              "$ref": "#/$defs/counter"
+            },
+            "fields": {
+              "$ref": "#/$defs/assignmentFields"
+            }
+          },
+          "required": [
+            "kind",
+            "id",
+            "version",
+            "fields"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "preset"
+            },
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "version": {
+              "$ref": "#/$defs/counter"
+            },
+            "fields": {
+              "$ref": "#/$defs/presetFields"
+            }
+          },
+          "required": [
+            "kind",
+            "id",
+            "version",
+            "fields"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "switcher"
+            },
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "version": {
+              "$ref": "#/$defs/counter"
+            },
+            "fields": {
+              "$ref": "#/$defs/switcherFields"
+            }
+          },
+          "required": [
+            "kind",
+            "id",
+            "version",
+            "fields"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "cameraState"
+            },
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "switcherId": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/id"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "inputId": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/label"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state": {
+              "enum": [
+                "unknown",
+                "program",
+                "preview",
+                "standby",
+                "amber",
+                "messagingOnly"
+              ]
+            },
+            "reason": {
+              "$ref": "#/$defs/label"
+            }
+          },
+          "required": [
+            "kind",
+            "id",
+            "switcherId",
+            "inputId",
+            "state",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "device"
+            },
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "name": {
+              "$ref": "#/$defs/label"
+            },
+            "role": {
+              "enum": [
+                "director",
+                "operator"
+              ]
+            },
+            "online": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "kind",
+            "id",
+            "name",
+            "role",
+            "online"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "switcherHealth"
+            },
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "connected": {
+              "type": "boolean"
+            },
+            "reason": {
+              "$ref": "#/$defs/label"
+            }
+          },
+          "required": [
+            "kind",
+            "id",
+            "connected",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "delivery"
+            },
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "messageId": {
+              "$ref": "#/$defs/id"
+            },
+            "recipientId": {
+              "$ref": "#/$defs/id"
+            },
+            "state": {
+              "enum": [
+                "sent",
+                "delivered",
+                "seen",
+                "acknowledged",
+                "failed"
+              ]
+            },
+            "failure": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "enum": [
+                    "routeLost",
+                    "sessionClosed",
+                    "expired",
+                    "retryExhausted"
+                  ]
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "id",
+            "messageId",
+            "recipientId",
+            "state",
+            "failure"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "target": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "all"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "cameras"
+            },
+            "cameraIds": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "kind",
+            "cameraIds"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "group"
+            },
+            "groupId": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "kind",
+            "groupId"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "devices"
+            },
+            "deviceIds": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "kind",
+            "deviceIds"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "pair.claim": {
+      "type": "object",
+      "properties": {
+        "inviteId": {
+          "$ref": "#/$defs/id"
+        },
+        "inviteSecret": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        },
+        "deviceName": {
+          "$ref": "#/$defs/label"
+        },
+        "credential": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "inviteId",
+        "inviteSecret",
+        "deviceName",
+        "credential"
+      ],
+      "additionalProperties": false
+    },
+    "pair.accepted": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "$ref": "#/$defs/id"
+        },
+        "hostId": {
+          "$ref": "#/$defs/id"
+        },
+        "role": {
+          "enum": [
+            "director",
+            "operator"
+          ]
+        }
+      },
+      "required": [
+        "requestId",
+        "hostId",
+        "role"
+      ],
+      "additionalProperties": false
+    },
+    "auth.open": {
+      "type": "object",
+      "properties": {
+        "credential": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "requestedMode": {
+          "enum": [
+            "director",
+            "operator"
+          ]
+        }
+      },
+      "required": [
+        "credential",
+        "requestedMode"
+      ],
+      "additionalProperties": false
+    },
+    "auth.ok": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "$ref": "#/$defs/id"
+        },
+        "hostId": {
+          "$ref": "#/$defs/id"
+        },
+        "allowedModes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "director",
+              "operator"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "effectiveMode": {
+          "enum": [
+            "director",
+            "operator"
+          ]
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/label"
+          },
+          "uniqueItems": true
+        },
+        "sessionId": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "epochId": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "heartbeatMs": {
+          "$ref": "#/$defs/counter"
+        },
+        "leaseMs": {
+          "$ref": "#/$defs/counter"
+        }
+      },
+      "required": [
+        "requestId",
+        "hostId",
+        "allowedModes",
+        "effectiveMode",
+        "features",
+        "sessionId",
+        "epochId",
+        "heartbeatMs",
+        "leaseMs"
+      ],
+      "additionalProperties": false
+    },
+    "heartbeat.ping": {
+      "type": "object",
+      "properties": {
+        "nonce": {
+          "$ref": "#/$defs/label"
+        }
+      },
+      "required": [
+        "nonce"
+      ],
+      "additionalProperties": false
+    },
+    "heartbeat.pong": {
+      "type": "object",
+      "properties": {
+        "nonce": {
+          "$ref": "#/$defs/label"
+        }
+      },
+      "required": [
+        "nonce"
+      ],
+      "additionalProperties": false
+    },
+    "sync.request": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "snapshot.begin": {
+      "type": "object",
+      "properties": {
+        "streamId": {
+          "$ref": "#/$defs/id"
+        },
+        "snapshotId": {
+          "$ref": "#/$defs/id"
+        },
+        "totalPages": {
+          "$ref": "#/$defs/counter"
+        }
+      },
+      "required": [
+        "streamId",
+        "snapshotId",
+        "totalPages"
+      ],
+      "additionalProperties": false
+    },
+    "snapshot.page": {
+      "type": "object",
+      "properties": {
+        "streamId": {
+          "$ref": "#/$defs/id"
+        },
+        "snapshotId": {
+          "$ref": "#/$defs/id"
+        },
+        "totalPages": {
+          "$ref": "#/$defs/counter"
+        },
+        "index": {
+          "$ref": "#/$defs/counter"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/record"
+          }
+        }
+      },
+      "required": [
+        "streamId",
+        "snapshotId",
+        "totalPages",
+        "index",
+        "records"
+      ],
+      "additionalProperties": false
+    },
+    "snapshot.end": {
+      "type": "object",
+      "properties": {
+        "streamId": {
+          "$ref": "#/$defs/id"
+        },
+        "snapshotId": {
+          "$ref": "#/$defs/id"
+        },
+        "totalPages": {
+          "$ref": "#/$defs/counter"
+        }
+      },
+      "required": [
+        "streamId",
+        "snapshotId",
+        "totalPages"
+      ],
+      "additionalProperties": false
+    },
+    "state.delta": {
+      "type": "object",
+      "properties": {
+        "streamId": {
+          "$ref": "#/$defs/id"
+        },
+        "prevSeq": {
+          "$ref": "#/$defs/counter"
+        },
+        "seq": {
+          "$ref": "#/$defs/counter"
+        },
+        "upserts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/record"
+          }
+        },
+        "deletes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "camera",
+                  "group",
+                  "assignment",
+                  "preset",
+                  "switcher",
+                  "cameraState",
+                  "device",
+                  "delivery",
+                  "switcherHealth"
+                ]
+              },
+              "id": {
+                "$ref": "#/$defs/id"
+              }
+            },
+            "required": [
+              "kind",
+              "id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "streamId",
+        "prevSeq",
+        "seq",
+        "upserts",
+        "deletes"
+      ],
+      "additionalProperties": false
+    },
+    "resource.write": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "camera"
+            },
+            "resourceId": {
+              "$ref": "#/$defs/id"
+            },
+            "expectedVersion": {
+              "$ref": "#/$defs/counter"
+            },
+            "operation": {
+              "enum": [
+                "create",
+                "update"
+              ]
+            },
+            "fields": {
+              "$ref": "#/$defs/cameraFields"
+            }
+          },
+          "required": [
+            "kind",
+            "resourceId",
+            "expectedVersion",
+            "operation",
+            "fields"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "camera"
+            },
+            "resourceId": {
+              "$ref": "#/$defs/id"
+            },
+            "expectedVersion": {
+              "$ref": "#/$defs/counter"
+            },
+            "operation": {
+              "const": "delete"
+            }
+          },
+          "required": [
+            "kind",
+            "resourceId",
+            "expectedVersion",
+            "operation"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "group"
+            },
+            "resourceId": {
+              "$ref": "#/$defs/id"
+            },
+            "expectedVersion": {
+              "$ref": "#/$defs/counter"
+            },
+            "operation": {
+              "enum": [
+                "create",
+                "update"
+              ]
+            },
+            "fields": {
+              "$ref": "#/$defs/groupFields"
+            }
+          },
+          "required": [
+            "kind",
+            "resourceId",
+            "expectedVersion",
+            "operation",
+            "fields"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "group"
+            },
+            "resourceId": {
+              "$ref": "#/$defs/id"
+            },
+            "expectedVersion": {
+              "$ref": "#/$defs/counter"
+            },
+            "operation": {
+              "const": "delete"
+            }
+          },
+          "required": [
+            "kind",
+            "resourceId",
+            "expectedVersion",
+            "operation"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "assignment"
+            },
+            "resourceId": {
+              "$ref": "#/$defs/id"
+            },
+            "expectedVersion": {
+              "$ref": "#/$defs/counter"
+            },
+            "operation": {
+              "enum": [
+                "create",
+                "update"
+              ]
+            },
+            "fields": {
+              "$ref": "#/$defs/assignmentFields"
+            }
+          },
+          "required": [
+            "kind",
+            "resourceId",
+            "expectedVersion",
+            "operation",
+            "fields"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "assignment"
+            },
+            "resourceId": {
+              "$ref": "#/$defs/id"
+            },
+            "expectedVersion": {
+              "$ref": "#/$defs/counter"
+            },
+            "operation": {
+              "const": "delete"
+            }
+          },
+          "required": [
+            "kind",
+            "resourceId",
+            "expectedVersion",
+            "operation"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "preset"
+            },
+            "resourceId": {
+              "$ref": "#/$defs/id"
+            },
+            "expectedVersion": {
+              "$ref": "#/$defs/counter"
+            },
+            "operation": {
+              "enum": [
+                "create",
+                "update"
+              ]
+            },
+            "fields": {
+              "$ref": "#/$defs/presetFields"
+            }
+          },
+          "required": [
+            "kind",
+            "resourceId",
+            "expectedVersion",
+            "operation",
+            "fields"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "preset"
+            },
+            "resourceId": {
+              "$ref": "#/$defs/id"
+            },
+            "expectedVersion": {
+              "$ref": "#/$defs/counter"
+            },
+            "operation": {
+              "const": "delete"
+            }
+          },
+          "required": [
+            "kind",
+            "resourceId",
+            "expectedVersion",
+            "operation"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "switcher"
+            },
+            "resourceId": {
+              "$ref": "#/$defs/id"
+            },
+            "expectedVersion": {
+              "$ref": "#/$defs/counter"
+            },
+            "operation": {
+              "enum": [
+                "create",
+                "update"
+              ]
+            },
+            "fields": {
+              "$ref": "#/$defs/switcherFields"
+            }
+          },
+          "required": [
+            "kind",
+            "resourceId",
+            "expectedVersion",
+            "operation",
+            "fields"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "switcher"
+            },
+            "resourceId": {
+              "$ref": "#/$defs/id"
+            },
+            "expectedVersion": {
+              "$ref": "#/$defs/counter"
+            },
+            "operation": {
+              "const": "delete"
+            }
+          },
+          "required": [
+            "kind",
+            "resourceId",
+            "expectedVersion",
+            "operation"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "talk.send": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "messageId": {
+              "$ref": "#/$defs/id"
+            },
+            "target": {
+              "$ref": "#/$defs/target"
+            },
+            "text": {
+              "$ref": "#/$defs/body"
+            },
+            "ttlSeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 86400
+            }
+          },
+          "required": [
+            "messageId",
+            "target",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "messageId": {
+              "$ref": "#/$defs/id"
+            },
+            "target": {
+              "$ref": "#/$defs/target"
+            },
+            "presetId": {
+              "$ref": "#/$defs/id"
+            },
+            "ttlSeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 86400
+            }
+          },
+          "required": [
+            "messageId",
+            "target",
+            "presetId"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "talk.reply": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "messageId": {
+              "$ref": "#/$defs/id"
+            },
+            "parentMessageId": {
+              "$ref": "#/$defs/id"
+            },
+            "text": {
+              "$ref": "#/$defs/body"
+            },
+            "ttlSeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 86400
+            }
+          },
+          "required": [
+            "messageId",
+            "parentMessageId",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "messageId": {
+              "$ref": "#/$defs/id"
+            },
+            "parentMessageId": {
+              "$ref": "#/$defs/id"
+            },
+            "presetId": {
+              "$ref": "#/$defs/id"
+            },
+            "ttlSeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 86400
+            }
+          },
+          "required": [
+            "messageId",
+            "parentMessageId",
+            "presetId"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "talk.offer": {
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "$ref": "#/$defs/body"
+        },
+        "senderId": {
+          "$ref": "#/$defs/id"
+        },
+        "parentMessageId": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expiresAt": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "messageId",
+        "text",
+        "senderId",
+        "parentMessageId",
+        "expiresAt"
+      ],
+      "additionalProperties": false
+    },
+    "talk.receipt": {
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "$ref": "#/$defs/id"
+        },
+        "state": {
+          "enum": [
+            "delivered",
+            "seen",
+            "acknowledged"
+          ]
+        }
+      },
+      "required": [
+        "messageId",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "command.result": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "$ref": "#/$defs/id"
+        },
+        "resourceVersion": {
+          "$ref": "#/$defs/counter"
+        },
+        "messageId": {
+          "$ref": "#/$defs/id"
+        },
+        "recipientCount": {
+          "$ref": "#/$defs/counter"
+        }
+      },
+      "required": [
+        "requestId"
+      ],
+      "additionalProperties": false
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "$ref": "#/$defs/id"
+        },
+        "code": {
+          "enum": [
+            "invalid",
+            "unauthenticated",
+            "forbidden",
+            "revoked",
+            "unsupportedVersion",
+            "noSession",
+            "staleEpoch",
+            "conflict",
+            "noRecipients",
+            "expired",
+            "rateLimited",
+            "unavailable"
+          ]
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "retryAfterMs": {
+          "$ref": "#/$defs/counter"
+        }
+      },
+      "required": [
+        "requestId",
+        "code",
+        "retryable"
+      ],
+      "additionalProperties": false
+    },
+    "pair.invite": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "pair.invitation": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "$ref": "#/$defs/id"
+        },
+        "inviteId": {
+          "$ref": "#/$defs/id"
+        },
+        "inviteSecret": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        },
+        "expiresAt": {
+          "$ref": "#/$defs/time"
+        }
+      },
+      "required": [
+        "requestId",
+        "inviteId",
+        "inviteSecret",
+        "expiresAt"
+      ],
+      "additionalProperties": false
+    },
+    "device.rename": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/label"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "type": {
+          "const": "pair.claim"
+        },
+        "payload": {
+          "$ref": "#/$defs/pair.claim"
+        },
+        "sessionId": {
+          "type": "null"
+        },
+        "epochId": {
+          "type": "null"
+        }
+      },
+      "x-direction": "client"
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "pair.accepted"
+        },
+        "payload": {
+          "$ref": "#/$defs/pair.accepted"
+        },
+        "sessionId": {
+          "type": "null"
+        },
+        "epochId": {
+          "type": "null"
+        }
+      },
+      "x-direction": "server"
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "auth.open"
+        },
+        "payload": {
+          "$ref": "#/$defs/auth.open"
+        },
+        "sessionId": {
+          "type": "null"
+        },
+        "epochId": {
+          "type": "null"
+        }
+      },
+      "x-direction": "client"
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "auth.ok"
+        },
+        "payload": {
+          "$ref": "#/$defs/auth.ok"
+        },
+        "sessionId": {
+          "type": "null"
+        },
+        "epochId": {
+          "type": "null"
+        }
+      },
+      "x-direction": "server"
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "heartbeat.ping"
+        },
+        "payload": {
+          "$ref": "#/$defs/heartbeat.ping"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/id"
+        },
+        "epochId": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "x-direction": "both"
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "heartbeat.pong"
+        },
+        "payload": {
+          "$ref": "#/$defs/heartbeat.pong"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/id"
+        },
+        "epochId": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "x-direction": "both"
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "sync.request"
+        },
+        "payload": {
+          "$ref": "#/$defs/sync.request"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/id"
+        },
+        "epochId": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "x-direction": "client"
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "snapshot.begin"
+        },
+        "payload": {
+          "$ref": "#/$defs/snapshot.begin"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/id"
+        },
+        "epochId": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "x-direction": "server"
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "snapshot.page"
+        },
+        "payload": {
+          "$ref": "#/$defs/snapshot.page"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/id"
+        },
+        "epochId": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "x-direction": "server"
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "snapshot.end"
+        },
+        "payload": {
+          "$ref": "#/$defs/snapshot.end"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/id"
+        },
+        "epochId": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "x-direction": "server"
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "state.delta"
+        },
+        "payload": {
+          "$ref": "#/$defs/state.delta"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/id"
+        },
+        "epochId": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "x-direction": "server"
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "resource.write"
+        },
+        "payload": {
+          "$ref": "#/$defs/resource.write"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/id"
+        },
+        "epochId": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "x-direction": "client"
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "talk.send"
+        },
+        "payload": {
+          "$ref": "#/$defs/talk.send"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/id"
+        },
+        "epochId": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "x-direction": "client"
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "talk.reply"
+        },
+        "payload": {
+          "$ref": "#/$defs/talk.reply"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/id"
+        },
+        "epochId": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "x-direction": "client"
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "talk.offer"
+        },
+        "payload": {
+          "$ref": "#/$defs/talk.offer"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/id"
+        },
+        "epochId": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "x-direction": "server"
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "talk.receipt"
+        },
+        "payload": {
+          "$ref": "#/$defs/talk.receipt"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/id"
+        },
+        "epochId": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "x-direction": "client"
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "command.result"
+        },
+        "payload": {
+          "$ref": "#/$defs/command.result"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/id"
+        },
+        "epochId": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "x-direction": "server"
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "error"
+        },
+        "payload": {
+          "$ref": "#/$defs/error"
+        }
+      },
+      "x-direction": "server"
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "pair.invite"
+        },
+        "payload": {
+          "$ref": "#/$defs/pair.invite"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/id"
+        },
+        "epochId": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "x-direction": "client"
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "pair.invitation"
+        },
+        "payload": {
+          "$ref": "#/$defs/pair.invitation"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/id"
+        },
+        "epochId": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "x-direction": "server"
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "device.rename"
+        },
+        "payload": {
+          "$ref": "#/$defs/device.rename"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/id"
+        },
+        "epochId": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "x-direction": "client"
+    }
+  ]
+}

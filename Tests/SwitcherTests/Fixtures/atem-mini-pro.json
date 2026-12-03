@@ -1,0 +1,10 @@
+{
+  "stable": true,
+  "model": "ATEM Mini Pro",
+  "inputs": [
+    {"id": "1", "name": "Wide", "program": true, "preview": true},
+    {"id": "2", "name": "Close-up", "program": false, "preview": true},
+    {"id": "3", "name": "Stage", "program": false, "preview": false},
+    {"id": "4", "name": "Graphics", "program": false, "preview": false}
+  ]
+}

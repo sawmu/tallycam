@@ -1,0 +1,14 @@
+.build/
+.swiftpm/
+.DS_Store
+dist/
+xcuserdata/
+.idea/
+.kotlin/
+.vscode/
+local.properties
+*.p12
+*.p8
+*.mobileprovision
+*.jks
+*.keystore

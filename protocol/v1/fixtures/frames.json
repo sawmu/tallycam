@@ -1,0 +1,919 @@
+[
+  {
+    "name": "pair.claim",
+    "origin": "client",
+    "frame": {
+      "v": 1,
+      "type": "pair.claim",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": null,
+      "epochId": null,
+      "senderId": "00000000-0000-4000-8000-000000000002",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "inviteId": "00000000-0000-4000-8000-000000000010",
+        "inviteSecret": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "deviceName": "Cam",
+        "credential": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    },
+    "expected": "accept"
+  },
+  {
+    "name": "pair.accepted",
+    "origin": "server",
+    "frame": {
+      "v": 1,
+      "type": "pair.accepted",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": null,
+      "epochId": null,
+      "senderId": "00000000-0000-4000-8000-000000000001",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "requestId": "00000000-0000-4000-8000-000000000099",
+        "hostId": "00000000-0000-4000-8000-000000000001",
+        "role": "operator"
+      }
+    },
+    "expected": "accept"
+  },
+  {
+    "name": "auth.open",
+    "origin": "client",
+    "frame": {
+      "v": 1,
+      "type": "auth.open",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": null,
+      "epochId": null,
+      "senderId": "00000000-0000-4000-8000-000000000002",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "credential": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "requestedMode": "operator"
+      }
+    },
+    "expected": "accept"
+  },
+  {
+    "name": "auth.ok",
+    "origin": "server",
+    "frame": {
+      "v": 1,
+      "type": "auth.ok",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": null,
+      "epochId": null,
+      "senderId": "00000000-0000-4000-8000-000000000001",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "requestId": "00000000-0000-4000-8000-000000000099",
+        "hostId": "00000000-0000-4000-8000-000000000001",
+        "allowedModes": [
+          "operator"
+        ],
+        "effectiveMode": "operator",
+        "features": [],
+        "sessionId": "00000000-0000-4000-8000-000000000004",
+        "epochId": "00000000-0000-4000-8000-000000000005",
+        "heartbeatMs": 1000,
+        "leaseMs": 3000
+      }
+    },
+    "expected": "accept"
+  },
+  {
+    "name": "heartbeat.ping",
+    "origin": "client",
+    "frame": {
+      "v": 1,
+      "type": "heartbeat.ping",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000002",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "nonce": "nonce"
+      }
+    },
+    "expected": "accept"
+  },
+  {
+    "name": "heartbeat.pong",
+    "origin": "server",
+    "frame": {
+      "v": 1,
+      "type": "heartbeat.pong",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000001",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "nonce": "nonce"
+      }
+    },
+    "expected": "accept"
+  },
+  {
+    "name": "sync.request",
+    "origin": "client",
+    "frame": {
+      "v": 1,
+      "type": "sync.request",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000002",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {}
+    },
+    "expected": "accept"
+  },
+  {
+    "name": "snapshot.begin",
+    "origin": "server",
+    "frame": {
+      "v": 1,
+      "type": "snapshot.begin",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000001",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "streamId": "00000000-0000-4000-8000-000000000006",
+        "snapshotId": "00000000-0000-4000-8000-000000000007",
+        "totalPages": 1
+      }
+    },
+    "expected": "accept"
+  },
+  {
+    "name": "snapshot.page",
+    "origin": "server",
+    "frame": {
+      "v": 1,
+      "type": "snapshot.page",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000001",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "streamId": "00000000-0000-4000-8000-000000000006",
+        "snapshotId": "00000000-0000-4000-8000-000000000007",
+        "totalPages": 1,
+        "index": 0,
+        "records": [
+          {
+            "kind": "cameraState",
+            "id": "00000000-0000-4000-8000-000000000008",
+            "switcherId": "00000000-0000-4000-8000-000000000003",
+            "inputId": "1",
+            "state": "program",
+            "reason": "freshSource"
+          }
+        ]
+      }
+    },
+    "expected": "accept"
+  },
+  {
+    "name": "snapshot.end",
+    "origin": "server",
+    "frame": {
+      "v": 1,
+      "type": "snapshot.end",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000001",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "streamId": "00000000-0000-4000-8000-000000000006",
+        "snapshotId": "00000000-0000-4000-8000-000000000007",
+        "totalPages": 1
+      }
+    },
+    "expected": "accept"
+  },
+  {
+    "name": "state.delta",
+    "origin": "server",
+    "frame": {
+      "v": 1,
+      "type": "state.delta",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000001",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "streamId": "00000000-0000-4000-8000-000000000006",
+        "prevSeq": 0,
+        "seq": 1,
+        "upserts": [
+          {
+            "kind": "cameraState",
+            "id": "00000000-0000-4000-8000-000000000008",
+            "switcherId": "00000000-0000-4000-8000-000000000003",
+            "inputId": "1",
+            "state": "program",
+            "reason": "freshSource"
+          }
+        ],
+        "deletes": []
+      }
+    },
+    "expected": "accept"
+  },
+  {
+    "name": "resource.write",
+    "origin": "client",
+    "frame": {
+      "v": 1,
+      "type": "resource.write",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000002",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "kind": "camera",
+        "resourceId": "00000000-0000-4000-8000-000000000008",
+        "operation": "create",
+        "expectedVersion": 0,
+        "fields": {
+          "name": "Camera One",
+          "source": {
+            "switcherId": "00000000-0000-4000-8000-000000000003",
+            "inputId": "1"
+          }
+        }
+      }
+    },
+    "expected": "accept"
+  },
+  {
+    "name": "talk.send",
+    "origin": "client",
+    "frame": {
+      "v": 1,
+      "type": "talk.send",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000002",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "messageId": "00000000-0000-4000-8000-000000000009",
+        "target": {
+          "kind": "cameras",
+          "cameraIds": [
+            "00000000-0000-4000-8000-000000000008"
+          ]
+        },
+        "text": "HOLD SHOT",
+        "ttlSeconds": 60
+      }
+    },
+    "expected": "accept"
+  },
+  {
+    "name": "talk.reply",
+    "origin": "client",
+    "frame": {
+      "v": 1,
+      "type": "talk.reply",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000002",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "messageId": "00000000-0000-4000-8000-000000000012",
+        "parentMessageId": "00000000-0000-4000-8000-000000000009",
+        "presetId": "00000000-0000-4000-8000-000000000013"
+      }
+    },
+    "expected": "accept"
+  },
+  {
+    "name": "talk.offer",
+    "origin": "server",
+    "frame": {
+      "v": 1,
+      "type": "talk.offer",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000001",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "messageId": "00000000-0000-4000-8000-000000000009",
+        "senderId": "00000000-0000-4000-8000-000000000002",
+        "parentMessageId": null,
+        "text": "HOLD SHOT",
+        "expiresAt": null
+      }
+    },
+    "expected": "accept"
+  },
+  {
+    "name": "talk.receipt",
+    "origin": "client",
+    "frame": {
+      "v": 1,
+      "type": "talk.receipt",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000002",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "messageId": "00000000-0000-4000-8000-000000000009",
+        "state": "seen"
+      }
+    },
+    "expected": "accept"
+  },
+  {
+    "name": "command.result",
+    "origin": "server",
+    "frame": {
+      "v": 1,
+      "type": "command.result",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000001",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "requestId": "00000000-0000-4000-8000-000000000099",
+        "messageId": "00000000-0000-4000-8000-000000000009",
+        "recipientCount": 1
+      }
+    },
+    "expected": "accept"
+  },
+  {
+    "name": "error",
+    "origin": "server",
+    "frame": {
+      "v": 1,
+      "type": "error",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000001",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "requestId": "00000000-0000-4000-8000-000000000099",
+        "code": "forbidden",
+        "retryable": false
+      }
+    },
+    "expected": "accept"
+  },
+  {
+    "name": "major version",
+    "origin": "client",
+    "frame": {
+      "v": 2,
+      "type": "heartbeat.ping",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000002",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "nonce": "nonce"
+      }
+    },
+    "expected": "unsupportedVersion",
+    "schemaValid": false
+  },
+  {
+    "name": "boolean for version",
+    "origin": "client",
+    "frame": {
+      "v": true,
+      "type": "heartbeat.ping",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000002",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "nonce": "nonce"
+      }
+    },
+    "expected": "invalid",
+    "schemaValid": false
+  },
+  {
+    "name": "uppercase id",
+    "origin": "client",
+    "frame": {
+      "v": 1,
+      "type": "heartbeat.ping",
+      "id": "ABCDE000-0000-4000-8000-000000000000",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000002",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "nonce": "nonce"
+      }
+    },
+    "expected": "invalid",
+    "schemaValid": false
+  },
+  {
+    "name": "missing assigned scope",
+    "origin": "client",
+    "frame": {
+      "v": 1,
+      "type": "heartbeat.ping",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": null,
+      "senderId": "00000000-0000-4000-8000-000000000002",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "nonce": "nonce"
+      }
+    },
+    "expected": "invalid",
+    "schemaValid": false
+  },
+  {
+    "name": "preauth bound",
+    "origin": "client",
+    "frame": {
+      "v": 1,
+      "type": "pair.claim",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": null,
+      "senderId": "00000000-0000-4000-8000-000000000002",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "inviteId": "00000000-0000-4000-8000-000000000010",
+        "inviteSecret": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "deviceName": "Cam",
+        "credential": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    },
+    "expected": "invalid",
+    "schemaValid": false
+  },
+  {
+    "name": "unknown discriminator",
+    "origin": "client",
+    "frame": {
+      "v": 1,
+      "type": "bogus",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000002",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "nonce": "nonce"
+      }
+    },
+    "expected": "invalid",
+    "schemaValid": false
+  },
+  {
+    "name": "extraneous field",
+    "origin": "client",
+    "frame": {
+      "v": 1,
+      "type": "pair.claim",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": null,
+      "epochId": null,
+      "senderId": "00000000-0000-4000-8000-000000000002",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "inviteId": "00000000-0000-4000-8000-000000000010",
+        "inviteSecret": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "deviceName": "Cam",
+        "credential": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "role": "director"
+      }
+    },
+    "expected": "invalid",
+    "schemaValid": false
+  },
+  {
+    "name": "invalid invite",
+    "origin": "client",
+    "frame": {
+      "v": 1,
+      "type": "pair.claim",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": null,
+      "epochId": null,
+      "senderId": "00000000-0000-4000-8000-000000000002",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "inviteId": "00000000-0000-4000-8000-000000000010",
+        "inviteSecret": "x",
+        "deviceName": "Cam",
+        "credential": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    },
+    "expected": "invalid",
+    "schemaValid": false
+  },
+  {
+    "name": "impossible date",
+    "origin": "client",
+    "frame": {
+      "v": 1,
+      "type": "heartbeat.ping",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000002",
+      "ts": "2026-02-29T09:00:00.000Z",
+      "payload": {
+        "nonce": "nonce"
+      }
+    },
+    "expected": "invalid",
+    "schemaValid": false
+  },
+  {
+    "name": "timestamp precision",
+    "origin": "client",
+    "frame": {
+      "v": 1,
+      "type": "heartbeat.ping",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000002",
+      "ts": "2026-11-19T09:00:00Z",
+      "payload": {
+        "nonce": "nonce"
+      }
+    },
+    "expected": "invalid",
+    "schemaValid": false
+  },
+  {
+    "name": "invalid tally",
+    "origin": "server",
+    "frame": {
+      "v": 1,
+      "type": "state.delta",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000001",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "streamId": "00000000-0000-4000-8000-000000000006",
+        "prevSeq": 0,
+        "seq": 1,
+        "upserts": [
+          {
+            "kind": "cameraState",
+            "id": "00000000-0000-4000-8000-000000000008",
+            "switcherId": "00000000-0000-4000-8000-000000000003",
+            "inputId": "1",
+            "state": "red",
+            "reason": "freshSource"
+          }
+        ],
+        "deletes": []
+      }
+    },
+    "expected": "invalid",
+    "schemaValid": false
+  },
+  {
+    "name": "out of range",
+    "origin": "server",
+    "frame": {
+      "v": 1,
+      "type": "state.delta",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000001",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "streamId": "00000000-0000-4000-8000-000000000006",
+        "prevSeq": 0,
+        "seq": 9007199254740992,
+        "upserts": [
+          {
+            "kind": "cameraState",
+            "id": "00000000-0000-4000-8000-000000000008",
+            "switcherId": "00000000-0000-4000-8000-000000000003",
+            "inputId": "1",
+            "state": "program",
+            "reason": "freshSource"
+          }
+        ],
+        "deletes": []
+      }
+    },
+    "expected": "invalid",
+    "schemaValid": false
+  },
+  {
+    "name": "invalid preview type",
+    "origin": "server",
+    "frame": {
+      "v": 1,
+      "type": "state.delta",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000001",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "streamId": "00000000-0000-4000-8000-000000000006",
+        "prevSeq": true,
+        "seq": 1,
+        "upserts": [
+          {
+            "kind": "cameraState",
+            "id": "00000000-0000-4000-8000-000000000008",
+            "switcherId": "00000000-0000-4000-8000-000000000003",
+            "inputId": "1",
+            "state": "program",
+            "reason": "freshSource"
+          }
+        ],
+        "deletes": []
+      }
+    },
+    "expected": "invalid",
+    "schemaValid": false
+  },
+  {
+    "name": "wrong resource fields",
+    "origin": "client",
+    "frame": {
+      "v": 1,
+      "type": "resource.write",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000002",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "kind": "switcher",
+        "resourceId": "00000000-0000-4000-8000-000000000008",
+        "operation": "create",
+        "expectedVersion": 0,
+        "fields": {
+          "name": "Camera One",
+          "source": {
+            "switcherId": "00000000-0000-4000-8000-000000000003",
+            "inputId": "1"
+          }
+        }
+      }
+    },
+    "expected": "invalid",
+    "schemaValid": false
+  },
+  {
+    "name": "unknown operation",
+    "origin": "client",
+    "frame": {
+      "v": 1,
+      "type": "resource.write",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000002",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "kind": "camera",
+        "resourceId": "00000000-0000-4000-8000-000000000008",
+        "operation": "assign",
+        "expectedVersion": 0,
+        "fields": {
+          "name": "Camera One",
+          "source": {
+            "switcherId": "00000000-0000-4000-8000-000000000003",
+            "inputId": "1"
+          }
+        }
+      }
+    },
+    "expected": "invalid",
+    "schemaValid": false
+  },
+  {
+    "name": "duplicate camera target",
+    "origin": "client",
+    "frame": {
+      "v": 1,
+      "type": "talk.send",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000002",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "messageId": "00000000-0000-4000-8000-000000000009",
+        "target": {
+          "kind": "cameras",
+          "cameraIds": [
+            "00000000-0000-4000-8000-000000000008",
+            "00000000-0000-4000-8000-000000000008"
+          ]
+        },
+        "text": "HOLD SHOT",
+        "ttlSeconds": 60
+      }
+    },
+    "expected": "invalid",
+    "schemaValid": false
+  },
+  {
+    "name": "no target",
+    "origin": "client",
+    "frame": {
+      "v": 1,
+      "type": "talk.send",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000002",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "messageId": "00000000-0000-4000-8000-000000000009",
+        "target": {},
+        "text": "HOLD SHOT",
+        "ttlSeconds": 60
+      }
+    },
+    "expected": "invalid",
+    "schemaValid": false
+  },
+  {
+    "name": "ambiguous text and preset",
+    "origin": "client",
+    "frame": {
+      "v": 1,
+      "type": "talk.send",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000002",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "messageId": "00000000-0000-4000-8000-000000000009",
+        "target": {
+          "kind": "cameras",
+          "cameraIds": [
+            "00000000-0000-4000-8000-000000000008"
+          ]
+        },
+        "text": "HOLD SHOT",
+        "ttlSeconds": 60,
+        "presetId": "00000000-0000-4000-8000-000000000010"
+      }
+    },
+    "expected": "invalid",
+    "schemaValid": false
+  },
+  {
+    "name": "max UTF8 bytes",
+    "origin": "client",
+    "frame": {
+      "v": 1,
+      "type": "talk.send",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000002",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "messageId": "00000000-0000-4000-8000-000000000009",
+        "target": {
+          "kind": "cameras",
+          "cameraIds": [
+            "00000000-0000-4000-8000-000000000008"
+          ]
+        },
+        "text": "📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷📷",
+        "ttlSeconds": 60
+      }
+    },
+    "expected": "invalid",
+    "schemaValid": true
+  },
+  {
+    "name": "retry mapping",
+    "origin": "server",
+    "frame": {
+      "v": 1,
+      "type": "error",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000001",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "requestId": "00000000-0000-4000-8000-000000000099",
+        "code": "forbidden",
+        "retryable": true
+      }
+    },
+    "expected": "invalid",
+    "schemaValid": true
+  },
+  {
+    "name": "impossible lease",
+    "origin": "server",
+    "frame": {
+      "v": 1,
+      "type": "auth.ok",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": null,
+      "epochId": null,
+      "senderId": "00000000-0000-4000-8000-000000000001",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "requestId": "00000000-0000-4000-8000-000000000099",
+        "hostId": "00000000-0000-4000-8000-000000000001",
+        "allowedModes": [
+          "operator"
+        ],
+        "effectiveMode": "operator",
+        "features": [],
+        "sessionId": "00000000-0000-4000-8000-000000000004",
+        "epochId": "00000000-0000-4000-8000-000000000005",
+        "heartbeatMs": 1000,
+        "leaseMs": 500
+      }
+    },
+    "expected": "invalid",
+    "schemaValid": true
+  },
+  {
+    "name": "wrong direction",
+    "origin": "client",
+    "frame": {
+      "v": 1,
+      "type": "error",
+      "id": "00000000-0000-4000-8000-000000000099",
+      "sessionId": "00000000-0000-4000-8000-000000000004",
+      "epochId": "00000000-0000-4000-8000-000000000005",
+      "senderId": "00000000-0000-4000-8000-000000000001",
+      "ts": "2026-11-19T09:00:00.000Z",
+      "payload": {
+        "requestId": "00000000-0000-4000-8000-000000000099",
+        "code": "forbidden",
+        "retryable": false
+      }
+    },
+    "expected": "wrongDirection",
+    "schemaValid": true
+  },
+  {
+    "name": "duplicate key",
+    "origin": "client",
+    "raw": "{\"v\": 1, \"v\": 1, \"type\": \"heartbeat.ping\", \"id\": \"00000000-0000-4000-8000-000000000099\", \"sessionId\": \"00000000-0000-4000-8000-000000000004\", \"epochId\": \"00000000-0000-4000-8000-000000000005\", \"senderId\": \"00000000-0000-4000-8000-000000000002\", \"ts\": \"2026-11-19T09:00:00.000Z\", \"payload\": {\"nonce\": \"nonce\"}}",
+    "expected": "invalid"
+  },
+  {
+    "name": "nested escaped duplicate",
+    "origin": "client",
+    "raw": "{\"v\": 1, \"type\": \"heartbeat.ping\", \"id\": \"00000000-0000-4000-8000-000000000099\", \"sessionId\": \"00000000-0000-4000-8000-000000000004\", \"epochId\": \"00000000-0000-4000-8000-000000000005\", \"senderId\": \"00000000-0000-4000-8000-000000000002\", \"ts\": \"2026-11-19T09:00:00.000Z\", \"payload\": {\"nonce\":\"nonce\",\"\\u006eonce\":\"changed\"}}",
+    "expected": "invalid"
+  },
+  {
+    "name": "exponent integer",
+    "origin": "client",
+    "raw": "{\"v\": 1e0, \"type\": \"heartbeat.ping\", \"id\": \"00000000-0000-4000-8000-000000000099\", \"sessionId\": \"00000000-0000-4000-8000-000000000004\", \"epochId\": \"00000000-0000-4000-8000-000000000005\", \"senderId\": \"00000000-0000-4000-8000-000000000002\", \"ts\": \"2026-11-19T09:00:00.000Z\", \"payload\": {\"nonce\": \"nonce\"}}",
+    "expected": "invalid"
+  },
+  {
+    "name": "trailing input",
+    "origin": "client",
+    "raw": "{\"v\": 1, \"type\": \"heartbeat.ping\", \"id\": \"00000000-0000-4000-8000-000000000099\", \"sessionId\": \"00000000-0000-4000-8000-000000000004\", \"epochId\": \"00000000-0000-4000-8000-000000000005\", \"senderId\": \"00000000-0000-4000-8000-000000000002\", \"ts\": \"2026-11-19T09:00:00.000Z\", \"payload\": {\"nonce\": \"nonce\"}} {}",
+    "expected": "invalid"
+  },
+  {
+    "name": "depth",
+    "origin": "client",
+    "raw": "[[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]]",
+    "expected": "invalid"
+  }
+]

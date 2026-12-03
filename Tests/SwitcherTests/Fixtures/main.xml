@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Synthetic vMix 28-shaped fixture; no device capture. -->
+<vmix>
+  <version>28.0.0.999</version>
+  <inputs>
+    <input key="00000000-0000-4000-8000-000000000001" number="1" type="Capture" title="Camera A">Camera A</input>
+    <input key="00000000-0000-4000-8000-000000000002" number="2" type="Capture" title="Camera B">Camera B</input>
+    <input key="00000000-0000-4000-8000-000000000003" number="3" type="Capture" title="Camera C">Camera C</input>
+  </inputs>
+  <overlays><overlay number="1"/><overlay number="2"/></overlays>
+  <preview>2</preview>
+  <active>1</active>
+  <fadeToBlack>False</fadeToBlack>
+  <transitions><transition number="1" effect="Cut" duration="0"/></transitions>
+</vmix>

@@ -1,0 +1,1181 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		099EDA26C3DB90EB825AB67C /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7098DE5D853AC650A386C44F /* Cocoa.framework */; };
+		4B71B946E7EF2F448E5E3745 /* TallyProtocol in Frameworks */ = {isa = PBXBuildFile; productRef = FE98453106B8EA252EDFE9F9 /* TallyProtocol */; };
+		4CE196311124620DC04D53EB /* Pairing.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC11DA60B816A790A9FE0511 /* Pairing.swift */; };
+		513892D450AA43D060F90F68 /* SwitcherAdapters in Frameworks */ = {isa = PBXBuildFile; productRef = 84E8F6499ECF2931DC874854 /* SwitcherAdapters */; };
+		5596E4200A943A59C286B026 /* DirectorUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2B0DB97BBCB28B79597FDF9 /* DirectorUITests.swift */; };
+		55AA0AE8EDE1855499E58E7F /* TabletDirector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6324BA13B08BD792016C98E5 /* TabletDirector.swift */; };
+		55F4035A28F67BC82723C128 /* Editor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C34E3AC059F9FB89F9174704 /* Editor.swift */; };
+		5B12B574B8E04A64331117A4 /* DirectorHost in Frameworks */ = {isa = PBXBuildFile; productRef = 0D08E1292D83BBB1ED217AE9 /* DirectorHost */; };
+		669C085284168158C979CA1E /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 48852D2E1F7117B78A0335B7 /* Foundation.framework */; };
+		6DE25E9FAE7D6F883B4CF801 /* TallyCamApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 454859BF01471EE9F3E0EA06 /* TallyCamApp.swift */; };
+		6F7E0DD341F1045928A8BDC3 /* TallyCam.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 63F5C777B39F896F3B2843A4 /* TallyCam.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		7F27CBC6E550CDD3A87EF6B3 /* TallyProtocol in Frameworks */ = {isa = PBXBuildFile; productRef = FDAB10249C13AC2936CE9E1B /* TallyProtocol */; };
+		81397657E4D674B02261F4C2 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A97359B8F783C1C3FFD028BE /* Foundation.framework */; };
+		909A35D0706485FA44D32AAB /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7098DE5D853AC650A386C44F /* Cocoa.framework */; };
+		9916CBFF91FA91E0065C8F43 /* WatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0EE7E35858C4235A65DDEF /* WatchApp.swift */; };
+		99208E2AF6FC479B6EA217B2 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 48852D2E1F7117B78A0335B7 /* Foundation.framework */; };
+		9AB57915885EA89D417B2C7C /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 48852D2E1F7117B78A0335B7 /* Foundation.framework */; };
+		A498A3263383C4E1DBFC9E61 /* Management.swift in Sources */ = {isa = PBXBuildFile; fileRef = A42C5DBB0E9367DABB27C156 /* Management.swift */; };
+		B109AD346D8F01C0A0AB7E15 /* OperatorLiveTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CA1F4B180087B1A4A49FC2D /* OperatorLiveTests.swift */; };
+		B4CF58CEB10F5663AE19380D /* Phone.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6592A68DE2C2A977F3E4B26 /* Phone.swift */; };
+		B59C93B3AC90FA1C64154E09 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7098DE5D853AC650A386C44F /* Cocoa.framework */; };
+		B6D48CD36C3E83B4B47D69FC /* WatchBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB3737101584A94D074737FB /* WatchBridge.swift */; };
+		BB7C68FA175BE308CA14B7AB /* OperatorUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83BA4F2B1CEFD46A826DB452 /* OperatorUITests.swift */; };
+		C8A5DA44ACA417CE0177E83D /* OperatorCore in Frameworks */ = {isa = PBXBuildFile; productRef = 0772DD36077AB30768E58691 /* OperatorCore */; };
+		CA6230D699C6269E4600F791 /* Operator.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA8E7AD80FC51D26595169C8 /* Operator.swift */; };
+		CBEFBBDB3DA34E85B7D812EA /* Apps/Brand.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EB8F52AC702940969B739533 /* Apps/Brand.xcassets */; };
+		D022E9E88EEC440BF7A2D534 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 66047BD021FD5EE3FBF4E6B5 /* Assets.xcassets */; };
+		D96C97D2144E4672807E7BF3 /* Apps/Brand.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EB8F52AC702940969B739533 /* Apps/Brand.xcassets */; };
+		F3EF0DBBE4D0542DF69B60CD /* DirectorViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F09DB0349A7E60497134D23 /* DirectorViewTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		314529DA7C9310828252E7B9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 34DEAAC4F7FBD3E1DFD9427F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B18BF5E15560B4275E3C5B2D;
+			remoteInfo = "TallyCam Director";
+		};
+		91546CB6C89C4CBFC027B7E6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 34DEAAC4F7FBD3E1DFD9427F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B18BF5E15560B4275E3C5B2D;
+			remoteInfo = "TallyCam Director";
+		};
+		E00DCCC8A8CD12E651BDC01E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 34DEAAC4F7FBD3E1DFD9427F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 424B93321C3EF439E6D124F8;
+			remoteInfo = "TallyCam Watch";
+		};
+		EE8D3055662C67FB8B285158 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 34DEAAC4F7FBD3E1DFD9427F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 715F9F6439FD55ED2ED189C5;
+			remoteInfo = "TallyCam Operator";
+		};
+		F8BAD9E82D77152346F519FF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 34DEAAC4F7FBD3E1DFD9427F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 715F9F6439FD55ED2ED189C5;
+			remoteInfo = "TallyCam Operator";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		AF0C6C32E0E6CB9592A55D56 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				6F7E0DD341F1045928A8BDC3 /* TallyCam.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		454859BF01471EE9F3E0EA06 /* TallyCamApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TallyCamApp.swift; sourceTree = "<group>"; };
+		48020CF2BED0F370D94C1A3D /* OperatorUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OperatorUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		4837E4B0C97A1556B0955C06 /* DirectorUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DirectorUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		48852D2E1F7117B78A0335B7 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		5534025AB5D4C1B231C9D7B8 /* TallyCam Operator.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "TallyCam Operator.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		5E2182DDC82F4443E59ED4C5 /* DirectorViewTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DirectorViewTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		6324BA13B08BD792016C98E5 /* TabletDirector.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TabletDirector.swift; sourceTree = "<group>"; };
+		63F5C777B39F896F3B2843A4 /* TallyCam.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TallyCam.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		66047BD021FD5EE3FBF4E6B5 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		6CA1F4B180087B1A4A49FC2D /* OperatorLiveTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OperatorLiveTests.swift; sourceTree = "<group>"; };
+		7098DE5D853AC650A386C44F /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.0.sdk/System/Library/Frameworks/Cocoa.framework; sourceTree = DEVELOPER_DIR; };
+		83BA4F2B1CEFD46A826DB452 /* OperatorUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OperatorUITests.swift; sourceTree = "<group>"; };
+		8F09DB0349A7E60497134D23 /* DirectorViewTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DirectorViewTests.swift; sourceTree = "<group>"; };
+		A42C5DBB0E9367DABB27C156 /* Management.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Management.swift; sourceTree = "<group>"; };
+		A97359B8F783C1C3FFD028BE /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/WatchOS.platform/Developer/SDKs/WatchOS11.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		BC3531F539EA78D12CE91443 /* OperatorLiveTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OperatorLiveTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C2B0DB97BBCB28B79597FDF9 /* DirectorUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DirectorUITests.swift; sourceTree = "<group>"; };
+		C34E3AC059F9FB89F9174704 /* Editor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Editor.swift; sourceTree = "<group>"; };
+		C6592A68DE2C2A977F3E4B26 /* Phone.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Phone.swift; sourceTree = "<group>"; };
+		CB3737101584A94D074737FB /* WatchBridge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchBridge.swift; sourceTree = "<group>"; };
+		E7C4C52E6B247E668B8CD0E1 /* TallyCam Director.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "TallyCam Director.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		EA8E7AD80FC51D26595169C8 /* Operator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Operator.swift; sourceTree = "<group>"; };
+		EB8F52AC702940969B739533 /* Apps/Brand.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Apps/Brand.xcassets; sourceTree = "<group>"; };
+		FA0EE7E35858C4235A65DDEF /* WatchApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchApp.swift; sourceTree = "<group>"; };
+		FC11DA60B816A790A9FE0511 /* Pairing.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Pairing.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		06FC6D50A8F334908FB24505 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				099EDA26C3DB90EB825AB67C /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3A494D5977238EDF68EA50C3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B59C93B3AC90FA1C64154E09 /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5246F53073454940D5C9085B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				81397657E4D674B02261F4C2 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		53482FB37C3B910FB98E2B0F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				99208E2AF6FC479B6EA217B2 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BF9A4D7B20C40A2376E30209 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9AB57915885EA89D417B2C7C /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA5A311E23639B28ACD9FB47 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				669C085284168158C979CA1E /* Foundation.framework in Frameworks */,
+				C8A5DA44ACA417CE0177E83D /* OperatorCore in Frameworks */,
+				7F27CBC6E550CDD3A87EF6B3 /* TallyProtocol in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E409C2007211230B9EC06723 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				909A35D0706485FA44D32AAB /* Cocoa.framework in Frameworks */,
+				5B12B574B8E04A64331117A4 /* DirectorHost in Frameworks */,
+				4B71B946E7EF2F448E5E3745 /* TallyProtocol in Frameworks */,
+				513892D450AA43D060F90F68 /* SwitcherAdapters in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		123B96616786C1382A64D57F /* OS X */ = {
+			isa = PBXGroup;
+			children = (
+				7098DE5D853AC650A386C44F /* Cocoa.framework */,
+			);
+			name = "OS X";
+			sourceTree = "<group>";
+		};
+		19F01A325BA4B04CB5098FA6 /* WatchOperator */ = {
+			isa = PBXGroup;
+			children = (
+				FA0EE7E35858C4235A65DDEF /* WatchApp.swift */,
+				66047BD021FD5EE3FBF4E6B5 /* Assets.xcassets */,
+			);
+			name = WatchOperator;
+			path = Apps/WatchOperator;
+			sourceTree = "<group>";
+		};
+		2147EB934B3ABBAA9280F614 = {
+			isa = PBXGroup;
+			children = (
+				EB8F52AC702940969B739533 /* Apps/Brand.xcassets */,
+				7BD66B738BF82136356485E1 /* Products */,
+				E4D7CC9A8998C0B814E794FD /* Frameworks */,
+				590C3FCDE6836B5335CEC8AB /* MacDirector */,
+				F2850D4A22B87AAA9736E17E /* DirectorUITests */,
+				56ED06732A1C725A858B711D /* DirectorViewTests */,
+				BA7C02C373947793AE12A1E2 /* iPhoneOperator */,
+				A939F4ED6349147C7D0413A0 /* OperatorUITests */,
+				F67BE466BBD466E4C42FA0F8 /* OperatorLiveTests */,
+				7377E545D0E80831FFFFC882 /* Apps */,
+			);
+			sourceTree = "<group>";
+		};
+		2FE1F1307A3F84CDF2C9D6DC /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				48852D2E1F7117B78A0335B7 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		56ED06732A1C725A858B711D /* DirectorViewTests */ = {
+			isa = PBXGroup;
+			children = (
+				8F09DB0349A7E60497134D23 /* DirectorViewTests.swift */,
+			);
+			name = DirectorViewTests;
+			path = Apps/DirectorViewTests;
+			sourceTree = "<group>";
+		};
+		590C3FCDE6836B5335CEC8AB /* MacDirector */ = {
+			isa = PBXGroup;
+			children = (
+				C34E3AC059F9FB89F9174704 /* Editor.swift */,
+				A42C5DBB0E9367DABB27C156 /* Management.swift */,
+				454859BF01471EE9F3E0EA06 /* TallyCamApp.swift */,
+			);
+			name = MacDirector;
+			path = Apps/MacDirector;
+			sourceTree = "<group>";
+		};
+		62619FB9012E855088960803 /* watchOS */ = {
+			isa = PBXGroup;
+			children = (
+				A97359B8F783C1C3FFD028BE /* Foundation.framework */,
+			);
+			name = watchOS;
+			sourceTree = "<group>";
+		};
+		7377E545D0E80831FFFFC882 /* Apps */ = {
+			isa = PBXGroup;
+			children = (
+				19F01A325BA4B04CB5098FA6 /* WatchOperator */,
+			);
+			name = Apps;
+			sourceTree = "<group>";
+		};
+		7BD66B738BF82136356485E1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E7C4C52E6B247E668B8CD0E1 /* TallyCam Director.app */,
+				4837E4B0C97A1556B0955C06 /* DirectorUITests.xctest */,
+				5E2182DDC82F4443E59ED4C5 /* DirectorViewTests.xctest */,
+				5534025AB5D4C1B231C9D7B8 /* TallyCam Operator.app */,
+				48020CF2BED0F370D94C1A3D /* OperatorUITests.xctest */,
+				BC3531F539EA78D12CE91443 /* OperatorLiveTests.xctest */,
+				63F5C777B39F896F3B2843A4 /* TallyCam.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A939F4ED6349147C7D0413A0 /* OperatorUITests */ = {
+			isa = PBXGroup;
+			children = (
+				83BA4F2B1CEFD46A826DB452 /* OperatorUITests.swift */,
+			);
+			name = OperatorUITests;
+			path = Apps/OperatorUITests;
+			sourceTree = "<group>";
+		};
+		BA7C02C373947793AE12A1E2 /* iPhoneOperator */ = {
+			isa = PBXGroup;
+			children = (
+				EA8E7AD80FC51D26595169C8 /* Operator.swift */,
+				FC11DA60B816A790A9FE0511 /* Pairing.swift */,
+				C6592A68DE2C2A977F3E4B26 /* Phone.swift */,
+				6324BA13B08BD792016C98E5 /* TabletDirector.swift */,
+				CB3737101584A94D074737FB /* WatchBridge.swift */,
+			);
+			name = iPhoneOperator;
+			path = Apps/iPhoneOperator;
+			sourceTree = "<group>";
+		};
+		E4D7CC9A8998C0B814E794FD /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				123B96616786C1382A64D57F /* OS X */,
+				2FE1F1307A3F84CDF2C9D6DC /* iOS */,
+				62619FB9012E855088960803 /* watchOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		F2850D4A22B87AAA9736E17E /* DirectorUITests */ = {
+			isa = PBXGroup;
+			children = (
+				C2B0DB97BBCB28B79597FDF9 /* DirectorUITests.swift */,
+			);
+			name = DirectorUITests;
+			path = Apps/DirectorUITests;
+			sourceTree = "<group>";
+		};
+		F67BE466BBD466E4C42FA0F8 /* OperatorLiveTests */ = {
+			isa = PBXGroup;
+			children = (
+				6CA1F4B180087B1A4A49FC2D /* OperatorLiveTests.swift */,
+			);
+			name = OperatorLiveTests;
+			path = Apps/OperatorLiveTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3BAEDC93EE481DF35AB50E74 /* OperatorUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CAB0E626645296085087F280 /* Build configuration list for PBXNativeTarget "OperatorUITests" */;
+			buildPhases = (
+				FBE4DF72683C6D6A18C2CE3A /* Sources */,
+				BF9A4D7B20C40A2376E30209 /* Frameworks */,
+				75961A3D3013AE008698A61C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				47827D126D9C955A763F6B25 /* PBXTargetDependency */,
+			);
+			name = OperatorUITests;
+			productName = OperatorUITests;
+			productReference = 48020CF2BED0F370D94C1A3D /* OperatorUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		424B93321C3EF439E6D124F8 /* TallyCam Watch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FB3B3B9C542432320C295D02 /* Build configuration list for PBXNativeTarget "TallyCam Watch" */;
+			buildPhases = (
+				A86C58EB4993A21FDF43890C /* Sources */,
+				5246F53073454940D5C9085B /* Frameworks */,
+				673AF032963BCBC5DAEE0811 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "TallyCam Watch";
+			productName = "TallyCam Watch";
+			productReference = 63F5C777B39F896F3B2843A4 /* TallyCam.app */;
+			productType = "com.apple.product-type.application";
+		};
+		70D51DF62BD628E979D662BD /* DirectorUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 448ADA25C86F9C0A95DDA52C /* Build configuration list for PBXNativeTarget "DirectorUITests" */;
+			buildPhases = (
+				7EF866F200FEFE2922BC63B1 /* Sources */,
+				3A494D5977238EDF68EA50C3 /* Frameworks */,
+				1425FACB49AAFF7301431065 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				371F0AC8A8DD9E845C31D1A6 /* PBXTargetDependency */,
+			);
+			name = DirectorUITests;
+			productName = DirectorUITests;
+			productReference = 4837E4B0C97A1556B0955C06 /* DirectorUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		715F9F6439FD55ED2ED189C5 /* TallyCam Operator */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6E045CCA01F3B4A2D24C5552 /* Build configuration list for PBXNativeTarget "TallyCam Operator" */;
+			buildPhases = (
+				56239819E6407D59A75B70F0 /* Sources */,
+				CA5A311E23639B28ACD9FB47 /* Frameworks */,
+				0136761E59604AFF796D4321 /* Resources */,
+				AF0C6C32E0E6CB9592A55D56 /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				10C7427B05D731713E043779 /* PBXTargetDependency */,
+			);
+			name = "TallyCam Operator";
+			packageProductDependencies = (
+				0772DD36077AB30768E58691 /* OperatorCore */,
+				FDAB10249C13AC2936CE9E1B /* TallyProtocol */,
+			);
+			productName = "TallyCam Operator";
+			productReference = 5534025AB5D4C1B231C9D7B8 /* TallyCam Operator.app */;
+			productType = "com.apple.product-type.application";
+		};
+		738F9169DFEB17682F22D2B0 /* DirectorViewTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 64BC18EB8F860D2008EFBA99 /* Build configuration list for PBXNativeTarget "DirectorViewTests" */;
+			buildPhases = (
+				E1BF3163C75CC4444927FB4A /* Sources */,
+				06FC6D50A8F334908FB24505 /* Frameworks */,
+				546417FA9D5B1DB721FB4A72 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				245CB8AB9D80674EA578CAB1 /* PBXTargetDependency */,
+			);
+			name = DirectorViewTests;
+			productName = DirectorViewTests;
+			productReference = 5E2182DDC82F4443E59ED4C5 /* DirectorViewTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A01EDF5EAE62F6FB34BDF93A /* OperatorLiveTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 45D974E7D202DC73B47603B6 /* Build configuration list for PBXNativeTarget "OperatorLiveTests" */;
+			buildPhases = (
+				63890BA91E75921345CA7FFA /* Sources */,
+				53482FB37C3B910FB98E2B0F /* Frameworks */,
+				314700694E76F5FAD96A5B2E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6A0C50DE9C2F90C6B837B92F /* PBXTargetDependency */,
+			);
+			name = OperatorLiveTests;
+			productName = OperatorLiveTests;
+			productReference = BC3531F539EA78D12CE91443 /* OperatorLiveTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		B18BF5E15560B4275E3C5B2D /* TallyCam Director */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 711B974EBFB422CE4205532A /* Build configuration list for PBXNativeTarget "TallyCam Director" */;
+			buildPhases = (
+				938C6E82AA04EB569A71A824 /* Sources */,
+				E409C2007211230B9EC06723 /* Frameworks */,
+				047F682CDC04F024DEF27F02 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "TallyCam Director";
+			packageProductDependencies = (
+				0D08E1292D83BBB1ED217AE9 /* DirectorHost */,
+				FE98453106B8EA252EDFE9F9 /* TallyProtocol */,
+				84E8F6499ECF2931DC874854 /* SwitcherAdapters */,
+			);
+			productName = "TallyCam Director";
+			productReference = E7C4C52E6B247E668B8CD0E1 /* TallyCam Director.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		34DEAAC4F7FBD3E1DFD9427F /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					3BAEDC93EE481DF35AB50E74 = {
+						TestTargetID = 715F9F6439FD55ED2ED189C5;
+					};
+					70D51DF62BD628E979D662BD = {
+						TestTargetID = B18BF5E15560B4275E3C5B2D;
+					};
+				};
+			};
+			buildConfigurationList = 8234454543307633570AF7AC /* Build configuration list for PBXProject "TallyCam" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 2147EB934B3ABBAA9280F614;
+			packageReferences = (
+				014BAE4624E236247FB4CF92 /* XCLocalSwiftPackageReference "." */,
+			);
+			productRefGroup = 7BD66B738BF82136356485E1 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B18BF5E15560B4275E3C5B2D /* TallyCam Director */,
+				70D51DF62BD628E979D662BD /* DirectorUITests */,
+				738F9169DFEB17682F22D2B0 /* DirectorViewTests */,
+				715F9F6439FD55ED2ED189C5 /* TallyCam Operator */,
+				3BAEDC93EE481DF35AB50E74 /* OperatorUITests */,
+				A01EDF5EAE62F6FB34BDF93A /* OperatorLiveTests */,
+				424B93321C3EF439E6D124F8 /* TallyCam Watch */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0136761E59604AFF796D4321 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CBEFBBDB3DA34E85B7D812EA /* Apps/Brand.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		047F682CDC04F024DEF27F02 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D96C97D2144E4672807E7BF3 /* Apps/Brand.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1425FACB49AAFF7301431065 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		314700694E76F5FAD96A5B2E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		546417FA9D5B1DB721FB4A72 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		673AF032963BCBC5DAEE0811 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D022E9E88EEC440BF7A2D534 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		75961A3D3013AE008698A61C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		56239819E6407D59A75B70F0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CA6230D699C6269E4600F791 /* Operator.swift in Sources */,
+				4CE196311124620DC04D53EB /* Pairing.swift in Sources */,
+				B4CF58CEB10F5663AE19380D /* Phone.swift in Sources */,
+				55AA0AE8EDE1855499E58E7F /* TabletDirector.swift in Sources */,
+				B6D48CD36C3E83B4B47D69FC /* WatchBridge.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		63890BA91E75921345CA7FFA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B109AD346D8F01C0A0AB7E15 /* OperatorLiveTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7EF866F200FEFE2922BC63B1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5596E4200A943A59C286B026 /* DirectorUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		938C6E82AA04EB569A71A824 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				55F4035A28F67BC82723C128 /* Editor.swift in Sources */,
+				A498A3263383C4E1DBFC9E61 /* Management.swift in Sources */,
+				6DE25E9FAE7D6F883B4CF801 /* TallyCamApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A86C58EB4993A21FDF43890C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9916CBFF91FA91E0065C8F43 /* WatchApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1BF3163C75CC4444927FB4A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F3EF0DBBE4D0542DF69B60CD /* DirectorViewTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FBE4DF72683C6D6A18C2CE3A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BB7C68FA175BE308CA14B7AB /* OperatorUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		10C7427B05D731713E043779 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "TallyCam Watch";
+			target = 424B93321C3EF439E6D124F8 /* TallyCam Watch */;
+			targetProxy = E00DCCC8A8CD12E651BDC01E /* PBXContainerItemProxy */;
+		};
+		245CB8AB9D80674EA578CAB1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "TallyCam Director";
+			target = B18BF5E15560B4275E3C5B2D /* TallyCam Director */;
+			targetProxy = 314529DA7C9310828252E7B9 /* PBXContainerItemProxy */;
+		};
+		371F0AC8A8DD9E845C31D1A6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "TallyCam Director";
+			target = B18BF5E15560B4275E3C5B2D /* TallyCam Director */;
+			targetProxy = 91546CB6C89C4CBFC027B7E6 /* PBXContainerItemProxy */;
+		};
+		47827D126D9C955A763F6B25 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "TallyCam Operator";
+			target = 715F9F6439FD55ED2ED189C5 /* TallyCam Operator */;
+			targetProxy = EE8D3055662C67FB8B285158 /* PBXContainerItemProxy */;
+		};
+		6A0C50DE9C2F90C6B837B92F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "TallyCam Operator";
+			target = 715F9F6439FD55ED2ED189C5 /* TallyCam Operator */;
+			targetProxy = F8BAD9E82D77152346F519FF /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		02B9461C9B3A90008F89FF82 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.tallycam.operator.ui-tests";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "TallyCam Operator";
+			};
+			name = Debug;
+		};
+		38AC117B7D7E795374068BF2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "-";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Developer ID Application";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				"DEVELOPMENT_TEAM[sdk=macosx*]" = R64QT82QLZ;
+				ENABLE_APP_SANDBOX = NO;
+				CODE_SIGN_ENTITLEMENTS = Apps/MacDirector/DirectorRelease.entitlements;
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Apps/MacDirector/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.4;
+				PRODUCT_BUNDLE_IDENTIFIER = org.tallycam.director;
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=macosx*]" = "";
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		3C84F98D533A407CCD1FCADC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "-";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Developer ID Application";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				"DEVELOPMENT_TEAM[sdk=macosx*]" = R64QT82QLZ;
+				ENABLE_APP_SANDBOX = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Apps/MacDirector/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.4;
+				PRODUCT_BUNDLE_IDENTIFIER = org.tallycam.director;
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=macosx*]" = "";
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		4B14CF1FFA7526CE0C38804D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				ENABLE_APP_SANDBOX = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.tallycam.director.view-tests";
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TallyCam Director.app/Contents/MacOS/TallyCam Director";
+			};
+			name = Release;
+		};
+		4FB03E2EA23D1E7F0B6D719A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.tallycam.operator.ui-tests";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "TallyCam Operator";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		5950D5498AD19EF24A36359F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = R64QT82QLZ;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = TallyCam;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = org.tallycam.operator;
+				INSTALL_PATH = "$(LOCAL_APPS_DIR)";
+				MARKETING_VERSION = 0.5;
+				PRODUCT_BUNDLE_IDENTIFIER = org.tallycam.operator.watchkitapp;
+				PRODUCT_NAME = TallyCam;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		68294F55CE8BE13C5A34AA21 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		6DE9C7F1A55F27ECAB5F4CDD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		77B282F43B28E6D9434AB521 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.4;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.tallycam.director.ui-tests";
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+				TEST_TARGET_NAME = "TallyCam Director";
+			};
+			name = Debug;
+		};
+		7A99B163F9C8166581AE6DFC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.4;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.tallycam.director.ui-tests";
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+				TEST_TARGET_NAME = "TallyCam Director";
+			};
+			name = Release;
+		};
+		8F745564C6E14C7F194ABDDD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = R64QT82QLZ;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Apps/iPhoneOperator/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = TallyCam;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Scan a pairing invitation from TallyCam Director.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connect to your Mac Director for camera tally and talkback.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.5;
+				PRODUCT_BUNDLE_IDENTIFIER = org.tallycam.operator;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AD962D09EF53A1778067F12C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				ENABLE_APP_SANDBOX = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.tallycam.director.view-tests";
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TallyCam Director.app/Contents/MacOS/TallyCam Director";
+			};
+			name = Debug;
+		};
+		B12CD5E6B32F848A0ED147F8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.tallycam.operator.live-tests";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TallyCam Operator.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TallyCam Operator";
+			};
+			name = Debug;
+		};
+		BB9894191C50EBE580B4C177 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = R64QT82QLZ;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Apps/iPhoneOperator/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = TallyCam;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Scan a pairing invitation from TallyCam Director.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connect to your Mac Director for camera tally and talkback.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.5;
+				PRODUCT_BUNDLE_IDENTIFIER = org.tallycam.operator;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		CEC7CC43CCBB69A459FDD53E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.tallycam.operator.live-tests";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TallyCam Operator.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TallyCam Operator";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		FC79226FD1CB2BE32F8A54E0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = R64QT82QLZ;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = TallyCam;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = org.tallycam.operator;
+				INSTALL_PATH = "$(LOCAL_APPS_DIR)";
+				MARKETING_VERSION = 0.5;
+				PRODUCT_BUNDLE_IDENTIFIER = org.tallycam.operator.watchkitapp;
+				PRODUCT_NAME = TallyCam;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		448ADA25C86F9C0A95DDA52C /* Build configuration list for PBXNativeTarget "DirectorUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7A99B163F9C8166581AE6DFC /* Release */,
+				77B282F43B28E6D9434AB521 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		45D974E7D202DC73B47603B6 /* Build configuration list for PBXNativeTarget "OperatorLiveTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CEC7CC43CCBB69A459FDD53E /* Release */,
+				B12CD5E6B32F848A0ED147F8 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		64BC18EB8F860D2008EFBA99 /* Build configuration list for PBXNativeTarget "DirectorViewTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4B14CF1FFA7526CE0C38804D /* Release */,
+				AD962D09EF53A1778067F12C /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6E045CCA01F3B4A2D24C5552 /* Build configuration list for PBXNativeTarget "TallyCam Operator" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BB9894191C50EBE580B4C177 /* Release */,
+				8F745564C6E14C7F194ABDDD /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		711B974EBFB422CE4205532A /* Build configuration list for PBXNativeTarget "TallyCam Director" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				38AC117B7D7E795374068BF2 /* Release */,
+				3C84F98D533A407CCD1FCADC /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8234454543307633570AF7AC /* Build configuration list for PBXProject "TallyCam" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6DE9C7F1A55F27ECAB5F4CDD /* Debug */,
+				68294F55CE8BE13C5A34AA21 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CAB0E626645296085087F280 /* Build configuration list for PBXNativeTarget "OperatorUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4FB03E2EA23D1E7F0B6D719A /* Release */,
+				02B9461C9B3A90008F89FF82 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FB3B3B9C542432320C295D02 /* Build configuration list for PBXNativeTarget "TallyCam Watch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FC79226FD1CB2BE32F8A54E0 /* Release */,
+				5950D5498AD19EF24A36359F /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		014BAE4624E236247FB4CF92 /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0772DD36077AB30768E58691 /* OperatorCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OperatorCore;
+		};
+		0D08E1292D83BBB1ED217AE9 /* DirectorHost */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DirectorHost;
+		};
+		84E8F6499ECF2931DC874854 /* SwitcherAdapters */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SwitcherAdapters;
+		};
+		FDAB10249C13AC2936CE9E1B /* TallyProtocol */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TallyProtocol;
+		};
+		FE98453106B8EA252EDFE9F9 /* TallyProtocol */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TallyProtocol;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 34DEAAC4F7FBD3E1DFD9427F /* Project object */;
+}
